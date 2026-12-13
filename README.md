@@ -1,6 +1,6 @@
 # TDD｜按日期查詢預算
 
-[![.NET CI](https://github.com/ChenZongYanLive/TDD/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ChenZongYanLive/TDD/actions/workflows/ci.yml)
+[![.NET CI](https://github.com/ZongyanDev/TDD/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ZongyanDev/TDD/actions/workflows/ci.yml)
 
 給定每月預算，查詢任意一段日期可用的金額。這個 C# 練習使用 NUnit 驗證計算結果，使用 NSubstitute 模擬資料來源。執行時不需要資料庫。
 
@@ -36,6 +36,6 @@ dotnet test .\TDD\TDD.sln --configuration Release --no-build --environment DOTNE
 
 ## 開發與驗證
 
-推送至 `main` 或向它提出 PR 時，[GitHub Actions](https://github.com/ChenZongYanLive/TDD/actions/workflows/ci.yml) 會建置並執行測試。手動執行時可另外打包 Release 測試輸出，供下載檢查。流程不會部署到外部服務。
+推送至 `main` 或向它提出 PR 時，[GitHub Actions](https://github.com/ZongyanDev/TDD/actions/workflows/ci.yml) 會建置並執行測試。手動執行時可另外打包 Release 測試輸出，供下載檢查。流程不會部署到外部服務。
 
 [開發規範與命名](CONTRIBUTING.md) · [重用 .NET 工作流程](docs/automation.md)
