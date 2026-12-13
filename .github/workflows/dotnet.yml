@@ -11,10 +11,6 @@ on:
         description: .NET SDK version
         default: '10.0.x'
         type: string
-      roll_forward:
-        description: Runtime roll-forward policy for VSTest
-        default: Minor
-        type: string
       package:
         description: Collect Release build output after tests pass
         default: false
@@ -41,32 +37,26 @@ jobs:
           dotnet-version: ${{ inputs.sdk }}
       - name: Restore
         run: dotnet restore "$SOLUTION"
+      - name: Check formatting
+        run: dotnet format "$SOLUTION" --verify-no-changes --no-restore
       - name: Build
-        run: dotnet build "$SOLUTION" --configuration Release --no-restore
+        run: dotnet build "$SOLUTION" --configuration Release --no-restore -warnaserror
       - name: Test
-        env:
-          TEST_POLICY: ${{ inputs.roll_forward }}
         run: >-
           dotnet test "$SOLUTION" --configuration Release --no-build
-          --environment "DOTNET_ROLL_FORWARD=$TEST_POLICY"
+          --collect "XPlat Code Coverage"
           --logger "trx;LogFilePrefix=tests" --results-directory "$GITHUB_WORKSPACE/TestResults"
-      - name: Check test discovery
+      - name: Check test discovery and coverage
         shell: pwsh
-        run: |
-          $reports = @(Get-ChildItem -LiteralPath TestResults -Filter *.trx -File)
-          $executed = 0
-          foreach ($report in $reports) {
-            [xml]$result = Get-Content -LiteralPath $report.FullName -Raw
-            $executed += [int]$result.TestRun.ResultSummary.Counters.executed
-          }
-          if ($executed -lt 1) { throw 'No tests executed.' }
-          "Executed **$executed** tests." >> $env:GITHUB_STEP_SUMMARY
+        run: ./scripts/Test-Results.ps1 -Results ./TestResults
       - name: Save test reports
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: test-results-${{ github.run_attempt }}
-          path: TestResults/*.trx
+          path: |
+            TestResults/*.trx
+            TestResults/*/coverage.cobertura.xml
           retention-days: 7
           if-no-files-found: warn
       - name: Package Release output

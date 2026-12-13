@@ -25,5 +25,4 @@ jobs:
     with:
       solution: TDD/TDD.sln
       sdk: '10.0.x'
-      roll_forward: LatestMajor
       package: ${{ github.event_name == 'workflow_dispatch' && inputs.package }}
