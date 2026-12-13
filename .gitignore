@@ -1,0 +1,18 @@
+# .NET build and test output
+**/[Bb]in/
+**/[Oo]bj/
+**/TestResults/
+artifacts/
+*.trx
+*.coverage
+*.coveragexml
+
+# Local workspace
+.vs/
+.idea/
+*.user
+*.suo
+*.DotSettings.user
+.env
+.env.*
+!.env.example

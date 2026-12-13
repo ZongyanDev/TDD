@@ -1,0 +1,29 @@
+name: .NET CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      package:
+        description: Package Release output after passing tests on main
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    uses: ./.github/workflows/dotnet.yml
+    with:
+      solution: TDD/TDD.sln
+      sdk: '10.0.x'
+      roll_forward: LatestMajor
+      package: ${{ github.event_name == 'workflow_dispatch' && inputs.package }}
