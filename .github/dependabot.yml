@@ -1,0 +1,16 @@
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: /TDD
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Asia/Taipei
+      time: '09:00'
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Asia/Taipei
+      time: '09:30'
